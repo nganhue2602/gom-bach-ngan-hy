@@ -1558,3 +1558,56 @@ body#bnh-site *::after {
     animation: none !important;
   }
 }
+/* CĂN GIỮA BỘ LY VÀ CHỮ BÁCH NGÂN HỶ */
+
+.story-hero-heading {
+  position: relative;
+  min-height: 550px;
+}
+
+/* Giữ chữ ở giữa banner */
+.story-hero-heading h1 {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  margin: 0;
+
+  transform: translate(-50%, -50%);
+  text-align: center;
+  z-index: 0;
+}
+
+/* Đưa bộ ly lên giữa chữ */
+.story-hero-picture {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(500px, 48%);
+
+  transform: translate(-50%, -50%);
+  z-index: 2;
+}
+
+/* Ảnh sản phẩm */
+.story-hero-picture img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .story-hero-heading {
+    min-height: 360px;
+  }
+
+  .story-hero-heading h1 {
+    font-size: 8.3vw;
+  }
+
+  .story-hero-picture {
+    width: 75%;
+  }
+}
