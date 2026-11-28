@@ -977,3 +977,47 @@ body#bnh-site *::after {
     transform: none !important;
   }
 }
+/* BÁCH NGÂN HỶ — FULL WIDTH HERO */
+
+.hush-stage.hush-stage--floating {
+  width: 100%;
+  max-width: none;
+  overflow: visible;
+}
+
+.bnh-float-title {
+  position: absolute;
+
+  left: 0;
+  right: 0;
+  width: 100%;
+
+  top: 50%;
+  transform: translateY(-50%);
+
+  font-family: 'Montserrat', sans-serif !important;
+  font-size: clamp(70px, 8.5vw, 155px);
+  font-weight: 900;
+
+  letter-spacing: -0.055em;
+  white-space: nowrap;
+  text-align: center;
+
+  color: #274d38;
+  z-index: 0;
+}
+
+/* Điều chỉnh cho màn hình lớn */
+@media (min-width: 1200px) {
+  .bnh-float-title {
+    font-size: clamp(100px, 8.5vw, 160px);
+  }
+}
+
+/* Điện thoại */
+@media (max-width: 700px) {
+  .bnh-float-title {
+    font-size: 8.5vw;
+    top: 22%;
+  }
+}
