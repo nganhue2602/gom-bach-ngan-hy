@@ -145,38 +145,27 @@
       class="hush-hero container"
       aria-label="Giới thiệu thương hiệu Gốm Bách Ngân Hỷ"
     >
-      <div class="hush-stage">
-        <span class="hush-stage-label">
-          BÁCH NGÂN HỶ · GỐM CHO MỖI NGÀY
-        </span>
+      <div class="hush-stage hush-stage--floating">
 
-        <h1 class="hush-back-title">
-          GỐM BÁCH
-          <span>NGÂN HỶ</span>
-        </h1>
+  <!-- Tên thương hiệu nằm trên một hàng -->
+  <h1 class="bnh-float-title">BÁCH NGÂN HỶ</h1>
 
-        <a
-          class="hush-product-feature"
-          href="#/product/bo-ly-penguin"
-          aria-label="Khám phá Bộ ly Penguin"
-        >
-          <img
-            src="assets/media/products/hd/penguin-trio.webp"
-            alt="Bộ ba ly gốm chim cánh cụt của Bách Ngân Hỷ"
-            fetchpriority="high"
-            decoding="async"
-          >
+  <!-- Bộ ly PNG nền trong suốt -->
+  <a
+    class="bnh-float-product"
+    href="#/product/bo-ly-penguin"
+    aria-label="Khám phá Bộ ly Penguin"
+  >
+    <img
+      class="bnh-float-cutout"
+      src="assets/media/products/hd/penguin-trio-cutout.png"
+      alt="Bộ ba ly gốm chim cánh cụt Bách Ngân Hỷ"
+      fetchpriority="high"
+      decoding="async"
+    >
+  </a>
 
-          <span class="hush-product-tag">
-            BỘ LY PENGUIN
-            <span aria-hidden="true">↗</span>
-          </span>
-        </a>
-
-        <span class="hush-side-note">
-          GỐM CÓ GU, NHÀ CÓ CHẤT.
-        </span>
-      </div>
+</div>
 
       <div class="hush-intro">
         <div class="hush-intro-heading">

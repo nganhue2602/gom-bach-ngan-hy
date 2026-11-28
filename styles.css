@@ -866,3 +866,114 @@ body#bnh-site *::after {
     transform: translateY(100px) !important;
   }
 }
+/* =========================================
+   BANNER: CHỮ MỘT HÀNG + BỘ LY TÁCH NỀN
+   ========================================= */
+
+.hush-stage.hush-stage--floating {
+  height: clamp(360px, 48vw, 580px);
+  background: #fff;
+}
+
+/* Chữ thương hiệu phía sau */
+.bnh-float-title {
+  position: absolute;
+  inset-inline: 0;
+  top: 50%;
+  z-index: 0;
+
+  margin: 0;
+  transform: translateY(-50%);
+
+  font: 900 clamp(26px, 9.1vw, 124px)/1.1
+    "Montserrat", Arial, sans-serif;
+
+  letter-spacing: -.045em;
+  text-align: center;
+  white-space: nowrap;
+
+  color: var(--green);
+  pointer-events: none;
+}
+
+/* Vùng chứa bộ ly */
+.bnh-float-product {
+  position: relative;
+  z-index: 1;
+
+  display: block;
+  flex: none;
+
+  width: min(500px, 60%);
+  height: 82%;
+
+  transition: transform .35s ease;
+}
+
+/* Ảnh PNG: giữ nguyên hình dáng sản phẩm */
+.bnh-float-cutout {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 0;
+
+  filter: drop-shadow(
+    0 18px 20px rgb(21 58 43 / 15%)
+  );
+
+  animation: bnh-float 5s ease-in-out infinite;
+}
+
+/* Bộ ly chuyển động nổi nhẹ */
+@keyframes bnh-float {
+  0%, 100% {
+    transform: translateY(5px) rotate(-1deg);
+  }
+
+  50% {
+    transform: translateY(-9px) rotate(1deg);
+  }
+}
+
+/* Phóng to nhẹ khi di chuột */
+@media (hover: hover) and (pointer: fine) {
+  .bnh-float-product:hover {
+    transform: scale(1.035);
+  }
+}
+
+/* Hiệu ứng khi chọn bằng phím Tab */
+.bnh-float-product:focus-visible {
+  transform: scale(1.035);
+  outline: 3px solid var(--red);
+  outline-offset: 6px;
+}
+
+/* Điện thoại: giữ chữ một hàng, đưa bộ ly xuống nhẹ */
+@media (max-width: 700px) {
+  .hush-stage.hush-stage--floating {
+    height: 340px;
+  }
+
+  .bnh-float-title {
+    top: 22%;
+  }
+
+  .bnh-float-product {
+    width: min(330px, 80%);
+    height: 78%;
+    margin-top: 40px;
+  }
+}
+
+/* Tắt chuyển động nếu thiết bị bật giảm chuyển động */
+@media (prefers-reduced-motion: reduce) {
+  .bnh-float-product,
+  .bnh-float-cutout {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}
