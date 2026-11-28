@@ -470,29 +470,226 @@
     `;
   }
 
-  function storyPage() {
-    return `
-      <section class="page-hero container narrow">
-        <span class="kicker">Câu chuyện thương hiệu</span>
-        <h1>Bách Ngân Hỷ và định hướng thương mại điện tử</h1>
-        <p>Website demo này mô phỏng kênh bán hàng mới, song song với Facebook và các nền tảng mạng xã hội hiện có.</p>
+  
+function storyPage() {
+  return `
+    <div class="story-page">
+
+      <!-- PHẦN 1: HERO THƯƠNG HIỆU -->
+      <section class="story-hero container">
+
+        <div class="story-hero-heading">
+          <span class="story-eyebrow">
+            CÂU CHUYỆN THƯƠNG HIỆU
+          </span>
+
+          <h1>BÁCH NGÂN HỶ</h1>
+
+          <div class="story-hero-picture">
+            <img
+             src="assets/media/products/hd/penguin-trio-cutout.png"
+              alt="Bộ ly Penguin của Bách Ngân Hỷ"
+            >
+          </div>
+        </div>
+
+        <div class="story-hero-bottom">
+          <div>
+            <span class="story-index">01 / OUR STORY</span>
+            <h2>
+              Từ Bát Tràng,<br>
+              đến từng <span>góc nhà.</span>
+            </h2>
+          </div>
+
+          <div class="story-hero-description">
+            <p>
+              Bách Ngân Hỷ là thương hiệu gốm gắn với
+              làng nghề Bát Tràng, nơi những sản phẩm
+              gốm được tạo nên từ sự kết hợp giữa
+              tay nghề và cảm hứng sáng tạo.
+            </p>
+
+            <a href="#/shop" class="story-text-link">
+              Khám phá sản phẩm
+              ${icon("arrow")}
+            </a>
+          </div>
+        </div>
       </section>
-      <section class="story-layout container">
-        <div class="story-card">
-          <h3>Mục tiêu của website</h3>
-          <p>Tạo kênh bán chính chủ, chuẩn hơn về hình ảnh, dễ gom sản phẩm theo bộ sưu tập và nâng trải nghiệm mua hàng so với bán qua inbox.</p>
+
+      <!-- PHẦN 2: THƯƠNG HIỆU -->
+      <section class="story-about container">
+
+        <div class="story-about-content">
+          <span class="story-eyebrow">
+            THE BEAUTY OF CERAMICS
+          </span>
+
+          <h2>
+            Gốm không chỉ<br>
+            để sử dụng.
+            <span>Gốm còn để yêu.</span>
+          </h2>
+
+          <p>
+            Bách Ngân Hỷ phát triển các sản phẩm
+            gốm gia dụng với nhiều kiểu dáng, màu sắc
+            và họa tiết khác nhau, mang đến những
+            lựa chọn cho bàn ăn và không gian sống.
+          </p>
+
+          <p>
+            Từ chiếc cốc nhỏ đến những bộ bát đĩa
+            đồng điệu, mỗi sản phẩm đều có thể trở
+            thành một điểm nhấn mang dấu ấn riêng
+            của người sử dụng.
+          </p>
+
+          <a href="#/shop" class="story-round-link">
+            <span>Xem bộ sưu tập</span>
+            ${icon("arrow")}
+          </a>
         </div>
-        <div class="story-card">
-          <h3>Vai trò trong chiến lược</h3>
-          <p>Website giúp xây dựng niềm tin thương hiệu, làm trung tâm nội dung, hỗ trợ SEO, remarketing và liên kết với Threads, Instagram, TikTok.</p>
-        </div>
-        <div class="story-card">
-          <h3>Điểm nhấn thiết kế</h3>
-          <p>Bố cục tối giản, nhiều khoảng trắng, font sang, tông đỏ – xanh lá và hình ảnh sản phẩm thật để gợi cảm giác thủ công, ấm áp.</p>
+
+        <div class="story-about-images">
+          <div class="story-image-large">
+            <img
+              src="assets/media/products/hd/hero-christmas.webp"
+              alt="Bộ sưu tập gốm Bách Ngân Hỷ"
+              loading="lazy"
+            >
+          </div>
+
+          <div class="story-image-small">
+            <img
+              src="assets/media/products/hd/gridA_1_2.webp"
+              alt="Bộ bàn ăn gốm xanh"
+              loading="lazy"
+            >
+          </div>
         </div>
       </section>
-    `;
-  }
+
+      <!-- PHẦN 3: GIÁ TRỊ THƯƠNG HIỆU -->
+      <section class="story-value">
+
+        <div class="container story-value-inner">
+
+          <span class="story-eyebrow">
+            WHAT WE BELIEVE
+          </span>
+
+          <h2>
+            TRUYỀN THỐNG
+            <span>GẶP GỠ</span>
+            HIỆN ĐẠI.
+          </h2>
+
+          <div class="story-value-grid">
+
+            <div class="story-value-item">
+              <span>01</span>
+              <h3>Nguồn gốc</h3>
+              <p>
+                Sản phẩm gắn với nghề gốm Bát Tràng
+                và những giá trị thủ công truyền thống.
+              </p>
+            </div>
+
+            <div class="story-value-item">
+              <span>02</span>
+              <h3>Thiết kế</h3>
+              <p>
+                Đa dạng họa tiết, kiểu dáng và cách
+                phối hợp phù hợp với đời sống hiện đại.
+              </p>
+            </div>
+
+            <div class="story-value-item">
+              <span>03</span>
+              <h3>Trải nghiệm</h3>
+              <p>
+                Chú trọng tư vấn, đóng gói và hỗ trợ
+                khách hàng khi lựa chọn sản phẩm gốm.
+              </p>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- PHẦN 4: HÌNH ẢNH SẢN PHẨM -->
+      <section class="story-gallery container">
+
+        <div class="story-gallery-heading">
+          <div>
+            <span class="story-eyebrow">
+              SELECTED PIECES
+            </span>
+
+            <h2>
+              Một chút gốm.<br>
+              <span>Một chút riêng.</span>
+            </h2>
+          </div>
+
+          <a href="#/shop" class="story-text-link">
+            Xem tất cả ${icon("arrow")}
+          </a>
+        </div>
+
+        <div class="story-gallery-grid">
+
+          <a href="#/product/bo-dia-meo-sua">
+            <img
+              src="assets/media/products/hd/cat_1_3.webp"
+              alt="Bộ đĩa Mèo Sữa"
+              loading="lazy"
+            >
+            <span>Bộ đĩa Mèo Sữa ↗</span>
+          </a>
+
+          <a href="#/product/bo-ban-an-gingham-xanh">
+            <img
+              src="assets/media/products/hd/gridA_1_2.webp"
+              alt="Bộ bàn ăn Gingham Xanh"
+              loading="lazy"
+            >
+            <span>Bộ bàn ăn Gingham Xanh ↗</span>
+          </a>
+
+          <a href="#/product/coc-hoa-do-may-man">
+            <img
+              src="assets/media/products/hd/gridB_3_1.webp"
+              alt="Cốc Hoa Đỏ May Mắn"
+              loading="lazy"
+            >
+            <span>Cốc Hoa Đỏ May Mắn ↗</span>
+          </a>
+
+        </div>
+      </section>
+
+      <!-- PHẦN 5: CTA -->
+      <section class="story-ending container">
+        <span>GỐM BÁCH NGÂN HỶ</span>
+
+        <h2>
+          Tìm một món gốm<br>
+          <em>hợp với gu của bạn.</em>
+        </h2>
+
+        <a href="#/shop" class="btn btn-primary">
+          Khám phá cửa hàng
+          ${icon("arrow")}
+        </a>
+      </section>
+
+    </div>
+  `;
+}
+
 
   function helpPage() {
     const items = [
