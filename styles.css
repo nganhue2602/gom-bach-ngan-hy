@@ -1021,3 +1021,21 @@ body#bnh-site *::after {
     top: 22%;
   }
 }
+/* Kéo dài chữ BÁCH NGÂN HỶ sang hai bên */
+.bnh-float-title {
+  font-size: clamp(70px, 10vw, 175px) !important;
+  letter-spacing: -0.055em;
+
+  /* Giữ nguyên vị trí */
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* Giữ chữ cân đối trên điện thoại */
+@media (max-width: 700px) {
+  .bnh-float-title {
+    font-size: 8.5vw !important;
+    top: 22%;
+    transform: translateY(-50%);
+  }
+}
