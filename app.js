@@ -113,87 +113,274 @@
   }
 
   function homePage() {
-    const best = PRODUCTS.filter(p => p.featured).slice(0,4);
-    const collections = [
-      { id:'giang-sinh', title:'Giáng sinh', text:'Bộ sưu tập ấm áp với sắc đỏ lễ hội.', image:'assets/media/products/hd/christmas-group.webp' },
-      { id:'meo-xinh', title:'Mèo xinh', text:'Đồ gốm đáng yêu, trẻ trung, dễ tặng.', image:'assets/media/products/hd/cat_1_3.webp' },
-      { id:'ban-an-hang-ngay', title:'Bàn ăn hằng ngày', text:'Những món gốm nhẹ nhàng để dùng mỗi ngày.', image:'assets/media/products/hd/gridA_1_2.webp' }
-    ];
+  // Ba sản phẩm hiển thị ở mục New Arrivals.
+  const arrivals = ["BNH-002", "BNH-004", "BNH-007"]
+    .map(id => PRODUCTS.find(product => product.id === id))
+    .filter(Boolean);
 
-    return `
-      <section class="hero container">
-        <div class="hero-copy">
-          <span class="kicker">Gốm Bách Ngân Hỷ</span>
-          <h1 class="hero-title">
-  <span class="hero-green">Gốm</span>
-  <span class="hero-red">có gu,</span>
-  <span class="hero-green">nhà</span>
-  <span class="hero-red">có chất.</span>
-</h1>
-          <p>Khám phá những chiếc cốc, bộ đĩa và vật dụng bằng gốm mang sắc màu riêng. Chọn một món cho căn bếp hoặc một món quà nhỏ thật ý nghĩa.</p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#/shop">Mua sắm ngay ${icon('arrow')}</a>
-            <a class="btn btn-outline" href="#/story">Xem câu chuyện</a>
-          </div>
-          <p class="hero-subnote">Bộ sưu tập gốm · Cốc, đĩa và quà tặng thủ công</p>
-        </div>
-        <div class="hero-media" aria-label="Hình ảnh bộ sưu tập gốm">
-          <div class="hero-slides">
-            <img class="hero-slide active" src="assets/media/products/hd/hero-christmas.webp" alt="Bộ sưu tập gốm Giáng sinh" fetchpriority="high">
-            <img class="hero-slide" src="assets/media/products/hd/penguin-trio.webp" alt="Nhóm ly gốm hình Penguin" loading="lazy">
-            <img class="hero-slide" src="assets/media/products/hd/mugs-stack.webp" alt="Bộ cốc gốm họa tiết Giáng sinh" loading="lazy">
-          </div>
-          <div class="hero-slide-controls" aria-label="Chuyển ảnh bộ sưu tập">
-            <button class="hero-dot active" type="button" data-action="hero-slide" data-index="0" aria-label="Ảnh bộ gốm thứ nhất" aria-pressed="true"></button>
-            <button class="hero-dot" type="button" data-action="hero-slide" data-index="1" aria-label="Ảnh bộ gốm thứ hai" aria-pressed="false"></button>
-            <button class="hero-dot" type="button" data-action="hero-slide" data-index="2" aria-label="Ảnh bộ gốm thứ ba" aria-pressed="false"></button>
-          </div>
-        </div>
-      </section>
+  const collections = [
+    {
+      id: "giang-sinh",
+      title: "Giáng sinh",
+      text: "Sắc đỏ và những khoảnh khắc sum vầy.",
+      image: "assets/media/products/hd/christmas-group.webp"
+    },
+    {
+      id: "meo-xinh",
+      title: "Mèo xinh",
+      text: "Những món gốm nhỏ đầy cá tính.",
+      image: "assets/media/products/hd/cat_1_3.webp"
+    },
+    {
+      id: "ban-an-hang-ngay",
+      title: "Bàn ăn hằng ngày",
+      text: "Một chút màu sắc cho bữa cơm nhà.",
+      image: "assets/media/products/hd/gridA_1_2.webp"
+    }
+  ];
 
-      <section class="section container">
-        ${sectionTitle('Bộ sưu tập', 'Khám phá theo nhu cầu', 'Gợi ý nhanh theo nhóm sản phẩm nổi bật của thương hiệu.')}
-        <div class="collection-grid">
-          ${collections.map(c => `
-            <a class="collection-card" href="#/shop?category=${c.id}">
-              <img src="${c.image}" alt="${esc(c.title)}" loading="lazy" decoding="async">
-              <div class="collection-card__body">
-                <h3>${esc(c.title)}</h3>
-                <p>${esc(c.text)}</p>
-                <span>Xem sản phẩm ${icon('arrow')}</span>
+  return `
+    <!-- BANNER MỞ ĐẦU -->
+    <section
+      class="hush-hero container"
+      aria-label="Giới thiệu thương hiệu Gốm Bách Ngân Hỷ"
+    >
+      <div class="hush-stage">
+        <span class="hush-stage-label">
+          BÁCH NGÂN HỶ · GỐM CHO MỖI NGÀY
+        </span>
+
+        <h1 class="hush-back-title">
+          GỐM BÁCH
+          <span>NGÂN HỶ</span>
+        </h1>
+
+        <a
+          class="hush-product-feature"
+          href="#/product/bo-ly-penguin"
+          aria-label="Khám phá Bộ ly Penguin"
+        >
+          <img
+            src="assets/media/products/hd/penguin-trio.webp"
+            alt="Bộ ba ly gốm chim cánh cụt của Bách Ngân Hỷ"
+            fetchpriority="high"
+            decoding="async"
+          >
+
+          <span class="hush-product-tag">
+            BỘ LY PENGUIN
+            <span aria-hidden="true">↗</span>
+          </span>
+        </a>
+
+        <span class="hush-side-note">
+          GỐM CÓ GU, NHÀ CÓ CHẤT.
+        </span>
+      </div>
+
+      <div class="hush-intro">
+        <div class="hush-intro-heading">
+          <span class="kicker">
+            GỐM CÓ GU, NHÀ CÓ CHẤT.
+          </span>
+
+          <h2>
+            Chọn một món gốm.<br>
+            <em>Giữ một chút riêng.</em>
+          </h2>
+        </div>
+
+        <div class="hush-intro-right">
+          <p>
+            Những chiếc cốc, bộ đĩa và món quà nhỏ mang vẻ đẹp
+            riêng từ gốm. Dễ chọn, dễ phối, phù hợp từng góc nhà.
+          </p>
+
+          <div class="hush-intro-actions">
+            <a class="btn btn-primary" href="#/shop">
+              Khám phá sản phẩm
+              ${icon("arrow")}
+            </a>
+
+            <a class="hush-story-link" href="#/story">
+              Câu chuyện thương hiệu ↗
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEW ARRIVALS: BA SẢN PHẨM -->
+    <section class="hush-arrivals" id="new-arrivals">
+      <div class="container">
+        <div class="hush-arrivals-heading">
+          <div>
+            <span class="hush-small-white">
+              MỘT CHÚT MỚI CHO GÓC NHÀ
+            </span>
+
+            <h2>NEW <em>ARRIVALS</em></h2>
+          </div>
+
+          <a href="#/shop" class="hush-all-link">
+            Xem tất cả
+            ${icon("arrow")}
+          </a>
+        </div>
+
+        <div class="hush-arrivals-grid">
+          ${arrivals.map((product, index) => `
+            <article class="hush-arrival-card">
+              <a
+                class="hush-arrival-image"
+                href="#/product/${product.slug}"
+                aria-label="Xem sản phẩm ${esc(product.name)}"
+              >
+                <span class="hush-item-count">
+                  0${index + 1}
+                </span>
+
+                <img
+                  src="${product.image}"
+                  alt="${esc(product.name)}"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </a>
+
+              <div class="hush-arrival-bottom">
+                <div>
+                  <a
+                    href="#/product/${product.slug}"
+                    class="hush-arrival-title"
+                  >
+                    ${esc(product.name)}
+                  </a>
+
+                  <span class="hush-arrival-price">
+                    ${money(product.price)}
+                    <small>· Giá demo</small>
+                  </span>
+                </div>
+
+                <button
+                  type="button"
+                  class="hush-arrival-add"
+                  data-action="add-cart"
+                  data-id="${product.id}"
+                  aria-label="Thêm ${esc(product.name)} vào giỏ"
+                >
+                  ${icon("plus")}
+                </button>
               </div>
-            </a>`).join('')}
+            </article>
+          `).join("")}
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section class="section container">
-        ${sectionTitle('Nổi bật', 'Sản phẩm được quan tâm nhiều', '', `<a class="section-link" href="#/shop">Xem tất cả ${icon('arrow')}</a>`)}
-        <div class="product-grid">${best.map(productCard).join('')}</div>
-      </section>
+    <!-- CÂU CHUYỆN THƯƠNG HIỆU -->
+    <section class="section container editorial hush-editorial">
+      <div class="editorial-copy">
+        <span class="kicker">
+          BÁCH NGÂN HỶ · GỐM CHO MỖI NGÀY
+        </span>
 
-      <section class="section container editorial">
-        <div class="editorial-copy">
-          <span class="kicker">Gốm & những khoảnh khắc nhỏ</span>
-          <h2>Một chút sắc màu<br>cho bàn ăn mỗi ngày.</h2>
-          <p>Những món gốm với họa tiết riêng, dễ kết hợp cùng bộ sưu tập của bạn. Từ một chiếc cốc xinh đến bộ bàn ăn đồng điệu, mọi góc nhỏ đều có câu chuyện.</p>
-          <a class="btn btn-primary" href="#/gifts">Xem gợi ý quà tặng ${icon('arrow')}</a>
-        </div>
-        <div class="editorial-stack">
-          <img src="assets/media/products/hd/mugs-stack.webp" alt="Ly gốm chụp cận cảnh">
-          <img src="assets/media/products/hd/gridA_1_2.webp" alt="Bộ bàn ăn xanh">
-        </div>
-      </section>
+        <h2>
+          Gốm đẹp khi có<br>
+          người thương và dùng.
+        </h2>
 
-      <section class="section container newsletter-box">
-        <div>
-          <span class="kicker">Theo dõi thương hiệu</span>
-          <h2>Khám phá những bộ gốm mới</h2>
-          <p>Xem hình ảnh và nội dung cập nhật trên các kênh chính thức của Bách Ngân Hỷ.</p>
-        </div>
-        <a class="btn btn-primary" href="https://www.instagram.com/bachnganhy/" target="_blank" rel="noopener">Xem Instagram ${icon('arrow')}</a>
-      </section>
-    `;
-  }
+        <p>
+          Từ những chiếc cốc vui mắt đến các bộ bát đĩa đồng điệu,
+          mỗi món gốm là một điểm nhấn cho bàn ăn và góc nhỏ
+          trong nhà.
+        </p>
+
+        <a class="btn btn-primary" href="#/story">
+          Về thương hiệu
+          ${icon("arrow")}
+        </a>
+      </div>
+
+      <div class="editorial-stack">
+        <img
+          src="assets/media/products/hd/mugs-stack.webp"
+          loading="lazy"
+          alt="Những chiếc cốc gốm họa tiết Giáng sinh"
+        >
+
+        <img
+          src="assets/media/products/hd/gridA_1_2.webp"
+          loading="lazy"
+          alt="Bộ đồ gốm caro xanh cho bàn ăn"
+        >
+      </div>
+    </section>
+
+    <!-- BỘ SƯU TẬP -->
+    <section class="section container">
+      ${sectionTitle(
+        "KHÁM PHÁ THEO PHONG CÁCH",
+        "Our collections",
+        "Mỗi bộ sưu tập là một cách mang thêm màu sắc vào cuộc sống."
+      )}
+
+      <div class="collection-grid">
+        ${collections.map(collection => `
+          <a
+            class="collection-card"
+            href="#/shop?category=${collection.id}"
+          >
+            <img
+              src="${collection.image}"
+              alt="${esc(collection.title)}"
+              loading="lazy"
+              decoding="async"
+            >
+
+            <div class="collection-card__body">
+              <h3>${esc(collection.title)}</h3>
+
+              <p>${esc(collection.text)}</p>
+
+              <span>
+                Xem sản phẩm
+                ${icon("arrow")}
+              </span>
+            </div>
+          </a>
+        `).join("")}
+      </div>
+    </section>
+
+    <!-- INSTAGRAM -->
+    <section class="section container newsletter-box">
+      <div>
+        <span class="kicker">
+          THEO DÕI THƯƠNG HIỆU
+        </span>
+
+        <h2>Góc nhỏ dành cho người yêu gốm.</h2>
+
+        <p>
+          Khám phá bộ sưu tập và những câu chuyện mới từ
+          Bách Ngân Hỷ trên Instagram.
+        </p>
+      </div>
+
+      <a
+        class="btn btn-primary"
+        href="https://www.instagram.com/bachnganhy/"
+        target="_blank"
+        rel="noopener"
+      >
+        Xem Instagram
+        ${icon("arrow")}
+      </a>
+    </section>
+  `;
+}
 
   function shopPage() {
     return `

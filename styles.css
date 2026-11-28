@@ -253,3 +253,616 @@ html{scroll-padding-top:115px}
     font-size: clamp(28px, 7vw, 40px);
   }
 }
+/* ==================================================
+   BÁCH NGÂN HỶ — MONTSERRAT + TRANG CHỦ
+   ================================================== */
+
+/* FONT CHUNG */
+:root {
+  --sans: "Montserrat", Arial, sans-serif;
+  --display: var(--sans);
+  --serif: var(--sans);
+  --bg: #fff;
+}
+
+/* Ghi đè các font cũ, kể cả font riêng ở tiêu đề */
+body#bnh-site,
+body#bnh-site *,
+body#bnh-site::before,
+body#bnh-site::after,
+body#bnh-site *::before,
+body#bnh-site *::after {
+  font-family: "Montserrat", Arial, sans-serif !important;
+}
+
+/* Cân lại kích thước chữ cho Montserrat */
+.site-header {
+  background: rgba(255, 255, 255, .96);
+}
+
+.brand-copy strong {
+  font-size: 22px;
+  line-height: 1.2;
+}
+
+.product-title {
+  font-size: 20px;
+  line-height: 1.35;
+}
+
+.cart-item h4 {
+  font-size: 18px;
+  line-height: 1.35;
+}
+
+.page-hero h1,
+.detail-copy h1,
+.empty-state h1 {
+  font-size: clamp(32px, 4.6vw, 58px);
+  line-height: 1.2;
+  letter-spacing: -.035em;
+}
+
+.section-title h2,
+.editorial-copy h2,
+.newsletter-box h2 {
+  font-size: clamp(26px, 3.2vw, 42px);
+  line-height: 1.2;
+  letter-spacing: -.035em;
+}
+
+.collection-card__body h3,
+.story-card h3,
+.faq-item h3,
+.checkout-summary h3 {
+  font-size: 24px;
+  line-height: 1.3;
+}
+
+/* ==================================================
+   BANNER MỞ ĐẦU
+   ================================================== */
+
+.hush-hero {
+  padding-top: 24px;
+  padding-bottom: 54px;
+}
+
+.hush-stage {
+  position: relative;
+  height: clamp(440px, 47vw, 665px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  isolation: isolate;
+  overflow: hidden;
+  background: #fff;
+}
+
+.hush-stage-label {
+  position: absolute;
+  top: 27px;
+  left: 26px;
+  z-index: 3;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: .1em;
+  color: var(--green);
+}
+
+/* Chữ thương hiệu lớn phía sau sản phẩm */
+.hush-back-title {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  transform: translateY(-55%);
+  z-index: 0;
+  margin: 0 !important;
+  text-align: center;
+  white-space: nowrap;
+  font: 900 clamp(70px, 11vw, 158px)/1.08 var(--sans) !important;
+  letter-spacing: -.065em;
+  color: var(--green) !important;
+  pointer-events: none;
+}
+
+.hush-back-title span {
+  display: block;
+}
+
+/* Ảnh bộ cốc */
+.hush-product-feature {
+  position: relative;
+  z-index: 2;
+  width: min(430px, 42%);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  transform: translateY(12px);
+  transition: transform .4s ease;
+  filter: drop-shadow(0 20px 24px #153a2b20);
+}
+
+.hush-product-feature::before {
+  content: "";
+  position: absolute;
+  inset: 5%;
+  z-index: -1;
+  border-radius: 48% 48% 35% 35%;
+  background: #eef1eb;
+  box-shadow: 0 0 0 14px #ffffffbb;
+}
+
+.hush-product-feature img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 48% 48% 35% 35%;
+  transition: transform .4s ease;
+}
+
+.hush-product-feature:hover,
+.hush-product-feature:focus-visible {
+  transform: translateY(-3px);
+}
+
+.hush-product-feature:hover img,
+.hush-product-feature:focus-visible img {
+  transform: scale(1.04);
+}
+
+.hush-product-tag {
+  position: absolute;
+  right: -7%;
+  bottom: 8%;
+  padding: 12px 16px;
+  border: 1px solid #e0e9e1;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--green);
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: .04em;
+  white-space: nowrap;
+  box-shadow: 0 8px 18px #0002;
+}
+
+.hush-product-tag span {
+  margin-left: 10px;
+  color: var(--red);
+}
+
+.hush-side-note {
+  position: absolute;
+  right: 20px;
+  bottom: 22px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .08em;
+  color: var(--green);
+}
+
+/* ==================================================
+   PHẦN GIỚI THIỆU DƯỚI BANNER
+   ================================================== */
+
+.hush-intro {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: end;
+  padding: 34px 26px 12px;
+  border-top: 1px solid #e4e9e0;
+}
+
+.hush-intro > *,
+.hush-arrival-bottom > div {
+  min-width: 0;
+}
+
+.hush-intro h2 {
+  margin: 0;
+  font-size: clamp(28px, 3vw, 42px);
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -.04em;
+  color: var(--green);
+}
+
+.hush-intro h2 em {
+  font-style: normal;
+  font-weight: 800;
+  color: var(--red);
+}
+
+.hush-intro-right {
+  max-width: 480px;
+}
+
+.hush-intro-right p {
+  margin: 0 0 20px;
+  font-size: 14px;
+  line-height: 1.8;
+  color: #555f55;
+}
+
+.hush-intro-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+}
+
+.hush-story-link {
+  padding: 4px 0;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--green);
+  border-bottom: 1px solid currentColor;
+}
+
+.hush-story-link:hover {
+  color: var(--red);
+}
+
+/* ==================================================
+   NEW ARRIVALS
+   ================================================== */
+
+.hush-arrivals {
+  padding: 60px 0 66px;
+  background: var(--green);
+  color: #fff;
+}
+
+.hush-arrivals-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 30px;
+}
+
+.hush-arrivals-heading h2 {
+  margin: 8px 0 0;
+  color: #fff;
+  font: 800 clamp(30px, 4.7vw, 64px)/1.2 var(--sans);
+  letter-spacing: -.055em;
+}
+
+.hush-arrivals-heading h2 em {
+  font: 500 1em/1.2 var(--sans);
+  letter-spacing: -.055em;
+}
+
+.hush-small-white {
+  color: #e2ece3;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.6;
+  letter-spacing: .12em;
+}
+
+.hush-all-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid #c6d6c6;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.hush-arrivals-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.hush-arrival-card {
+  min-width: 0;
+  background: #fff;
+  color: var(--text);
+  overflow: hidden;
+  border-radius: 22px;
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.hush-arrival-card:hover,
+.hush-arrival-card:focus-within {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 38px #0003;
+}
+
+.hush-arrival-image {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: #eef1eb;
+}
+
+.hush-arrival-image img {
+  width: 100%;
+  height: clamp(195px, 24vw, 330px);
+  object-fit: cover;
+  transition: transform .5s ease;
+}
+
+.hush-arrival-card:hover .hush-arrival-image img,
+.hush-arrival-card:focus-within .hush-arrival-image img {
+  transform: scale(1.06);
+}
+
+.hush-item-count {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 1;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--green);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.hush-arrival-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px;
+}
+
+.hush-arrival-title {
+  display: block;
+  color: var(--green);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.hush-arrival-price {
+  display: block;
+  margin-top: 8px;
+  color: var(--red);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.hush-arrival-price small {
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.hush-arrival-add {
+  flex: 0 0 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: var(--red);
+  color: #fff;
+  transition: background .2s ease, transform .2s ease;
+}
+
+.hush-arrival-add:hover {
+  background: var(--green);
+  transform: rotate(90deg);
+}
+
+.hush-arrival-add svg {
+  width: 20px;
+  height: 20px;
+}
+
+.hush-editorial {
+  margin-top: 20px;
+}
+
+/* Hiệu ứng khi dùng phím Tab */
+.hush-hero a:focus-visible,
+.hush-arrival-card a:focus-visible,
+.hush-arrival-card button:focus-visible {
+  outline: 3px solid var(--red);
+  outline-offset: 4px;
+}
+
+.hush-all-link:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 4px;
+}
+
+/* Logo */
+.brand-logo {
+  display: block;
+  width: 145px;
+  height: auto;
+  object-fit: contain;
+}
+
+/* ==================================================
+   TABLET
+   ================================================== */
+
+@media (max-width: 1100px) {
+  .hush-stage {
+    height: 520px;
+  }
+
+  .hush-back-title {
+    font-size: clamp(65px, 11vw, 126px) !important;
+  }
+
+  .hush-product-feature {
+    width: 360px;
+  }
+
+  .hush-intro {
+    gap: 30px;
+  }
+}
+
+/* ==================================================
+   ĐIỆN THOẠI
+   ================================================== */
+
+@media (max-width: 700px) {
+  .hush-hero {
+    padding-top: 8px;
+    padding-bottom: 34px;
+  }
+
+  .hush-stage {
+    height: 470px;
+  }
+
+  .hush-stage-label {
+    left: 12px;
+    top: 15px;
+    font-size: 9px;
+  }
+
+  .hush-back-title {
+    top: 76px;
+    transform: none;
+    font-size: clamp(32px, 10.2vw, 70px) !important;
+    line-height: 1.15 !important;
+  }
+
+  .hush-product-feature {
+    width: min(242px, 68vw);
+    transform: translateY(100px);
+  }
+
+  .hush-product-feature:hover,
+  .hush-product-feature:focus-visible {
+    transform: translateY(94px);
+  }
+
+  .hush-product-tag {
+    right: -4%;
+    padding: 8px 11px;
+    font-size: 9px;
+  }
+
+  .hush-side-note {
+    right: 11px;
+    bottom: 12px;
+    font-size: 8px;
+  }
+
+  .hush-intro {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 25px 8px;
+  }
+
+  .hush-arrivals {
+    padding: 42px 0;
+  }
+
+  .hush-arrivals-heading {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hush-arrivals-grid {
+    gap: 12px;
+  }
+
+  .hush-arrival-image img {
+    height: 165px;
+  }
+
+  .hush-arrival-bottom {
+    padding: 12px;
+    align-items: flex-end;
+  }
+
+  .hush-arrival-title {
+    font-size: 14px;
+  }
+
+  .hush-arrival-price {
+    font-size: 12px;
+  }
+
+  .hush-arrival-add {
+    flex-basis: 34px;
+    height: 34px;
+  }
+}
+
+@media (max-width: 560px) {
+  .brand-logo {
+    width: 115px;
+  }
+
+  .brand-copy strong {
+    font-size: 18px;
+  }
+
+  .hush-arrivals-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .hush-arrival-image img {
+    height: auto;
+    aspect-ratio: 1;
+  }
+
+  .hush-arrival-title {
+    font-size: 16px;
+  }
+
+  .hush-arrival-price {
+    font-size: 14px;
+  }
+
+  .hush-arrival-price small {
+    display: inline;
+  }
+
+  .hush-arrival-add {
+    flex-basis: 42px;
+    height: 42px;
+  }
+}
+
+/* Tôn trọng cài đặt giảm chuyển động của thiết bị */
+@media (prefers-reduced-motion: reduce) {
+  .hush-product-feature,
+  .hush-product-feature img,
+  .hush-arrival-card,
+  .hush-arrival-image img,
+  .hush-arrival-add {
+    transition: none !important;
+  }
+
+  .hush-product-feature {
+    transform: translateY(12px) !important;
+  }
+
+  .hush-product-feature img,
+  .hush-arrival-card,
+  .hush-arrival-image img,
+  .hush-arrival-add {
+    transform: none !important;
+  }
+}
+
+@media (max-width: 700px) and (prefers-reduced-motion: reduce) {
+  .hush-product-feature {
+    transform: translateY(100px) !important;
+  }
+}
