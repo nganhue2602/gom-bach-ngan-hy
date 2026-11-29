@@ -129,13 +129,13 @@
       id: "meo-xinh",
       title: "Mèo xinh",
       text: "Những món gốm nhỏ đầy cá tính.",
-      image: "assets/media/products/hd/cat_1_3.webp"
+      image: "assets/media/products/hd/cat_1_3.jpg"
     },
     {
       id: "ban-an-hang-ngay",
       title: "Bàn ăn hằng ngày",
       text: "Một chút màu sắc cho bữa cơm nhà.",
-      image: "assets/media/products/hd/gridA_1_2.webp"
+      image: "assets/media/products/hd/gridA_1_2.jpg"
     }
   ];
 
@@ -300,7 +300,7 @@
         >
 
         <img
-          src="assets/media/products/hd/gridA_1_2.webp"
+          src="assets/media/products/hd/gridA_1_2.jpg"
           loading="lazy"
           alt="Bộ đồ gốm caro xanh cho bàn ăn"
         >
@@ -464,7 +464,7 @@
             <li>Thiệp viết tay và hộp quà tối giản.</li>
           </ul>
         </div>
-        <img src="assets/media/products/hd/gridB_3_1.webp" alt="Cốc hoa đỏ làm quà tặng">
+        <img src="assets/media/products/hd/gridB_3_1.jpg" alt="Cốc hoa đỏ làm quà tặng">
       </section>
       <section class="section container"><div class="product-grid">${picks.map(productCard).join('')}</div></section>
     `;
@@ -563,7 +563,7 @@ function storyPage() {
 
           <div class="story-image-small">
             <img
-              src="assets/media/products/hd/gridA_1_2.webp"
+              src="assets/media/products/hd/gridA_1_2.jpg"
               alt="Bộ bàn ăn gốm xanh"
               loading="lazy"
             >
@@ -643,7 +643,7 @@ function storyPage() {
 
           <a href="#/product/bo-dia-meo-sua">
             <img
-              src="assets/media/products/hd/cat_1_3.webp"
+              src="assets/media/products/hd/cat_1_3.jpg"
               alt="Bộ đĩa Mèo Sữa"
               loading="lazy"
             >
@@ -652,7 +652,7 @@ function storyPage() {
 
           <a href="#/product/bo-ban-an-gingham-xanh">
             <img
-              src="assets/media/products/hd/gridA_1_2.webp"
+              src="assets/media/products/hd/gridA_1_2.jpg"
               alt="Bộ bàn ăn Gingham Xanh"
               loading="lazy"
             >
@@ -661,7 +661,7 @@ function storyPage() {
 
           <a href="#/product/coc-hoa-do-may-man">
             <img
-              src="assets/media/products/hd/gridB_3_1.webp"
+              src="assets/media/products/hd/gridB_3_1.jpg"
               alt="Cốc Hoa Đỏ May Mắn"
               loading="lazy"
             >
